@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0EA5E9;
+  --color-brand-light: #38bdf8;
+  --color-brand-dark: #0369a1;
+  --color-accent: #FFD700;
+  --color-success: #10B981;
+  --color-error: #EF4444;
+  --color-bg-primary: #0A0F1A;
+  --color-bg-secondary: #0F172A;
+  --color-bg-tertiary: rgba(30, 41, 59, 0.3);
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  --color-border: rgba(255, 255, 255, 0.08);
+
+  --font-heading: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+/* Base Layers */
+@layer base {
+  html, body {
+    @apply bg-bg-primary text-text-primary antialiased;
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+  }
+
+  body {
+    @apply selection:bg-brand/30 selection:text-brand font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-text-primary tracking-tight;
+  }
+
+  /* Cinematic Grain Overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.02;
+    mix-blend-mode: overlay;
+  }
+}
+
+.mesh-gradient {
+  position: relative;
+  overflow: hidden;
+}
+
+.mesh-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.08) 0, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.05) 0, transparent 50%);
+  background-attachment: fixed;
+}
+
+.hyper-glass, .glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.nav-rail {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  transition-property: all;
+  transition-duration: 500ms;
+}
+
+.nav-rail:hover {
+  width: 16rem;
+}
+
+.glow-card {
+  position: relative;
+  overflow: hidden;
+  transition-property: all;
+  transition-duration: 500ms;
+}
+
+.glow-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: 500ms;
+  pointer-events: none;
+  z-index: 10;
+  background: radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), var(--athlete-accent-glow, rgba(14, 165, 233, 0.15)), transparent 40%);
+}
+
+.glow-card:hover::after {
+  opacity: 100;
+}
+
+.text-glow {
+  text-shadow: 0 0 20px var(--brand);
+}
+
+.locker-room-ambient {
+  background: radial-gradient(circle at 50% -20%, var(--athlete-accent-glow, rgba(14, 165, 233, 0.1)), transparent 70%);
+}
+
+
